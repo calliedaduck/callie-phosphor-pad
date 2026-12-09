@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phosphor Pad &amp; Key-Click</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-phosphor="amber" data-scanlines="on">
+  <main class="desk">
+    <section class="monitor" aria-label="CRT Monitor">
+      <div class="monitor-bezel">
+        <div class="screen-frame">
+          <div class="screen" id="screen">
+            <header class="screen-header">
+              <span class="screen-title">PHOSPHOR PAD v1.0</span>
+              <span class="screen-status" id="save-status" aria-live="polite">LOCAL READY</span>
+            </header>
+
+            <label class="sr-only" for="pad-input">Writing pad</label>
+            <textarea
+              id="pad-input"
+              class="pad-textarea"
+              spellcheck="false"
+              placeholder="Start typing..."
+              autocomplete="off"
+            ></textarea>
+
+            <footer class="screen-footer">
+              <span id="char-count">0 chars</span>
+              <span id="line-count">1 line</span>
+            </footer>
+            <div class="scanlines" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="monitor-chin">
+        <div class="brand-plate">
+          <span class="power-led" id="power-led" aria-hidden="true"></span>
+          <span class="brand-name">CALLIE-CRT // 84</span>
+        </div>
+
+        <nav class="control-bar" aria-label="Monitor controls">
+          <button type="button" class="hw-btn" id="btn-phosphor" aria-pressed="false">
+            Phosphor: <span data-label>Amber</span>
+          </button>
+          <button type="button" class="hw-btn" id="btn-scanlines" aria-pressed="true">
+            Scanlines: <span data-label>On</span>
+          </button>
+          <button type="button" class="hw-btn" id="btn-click" aria-pressed="true">
+            Key-Click: <span data-label>On</span>
+          </button>
+          <button type="button" class="hw-btn" id="btn-export">
+            Export .txt
+          </button>
+          <button type="button" class="hw-btn hw-btn--danger" id="btn-clear">
+            Clear
+          </button>
+        </nav>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
